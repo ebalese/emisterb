@@ -1,0 +1,16 @@
+{
+  "name": "emisterb",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^6.0.2",
+    "@fontsource/instrument-sans": "^6.0.1",
+    "@fontsource/instrument-serif": "^6.0.1",
+    "astro": "^5.18.2"
+  }
+}

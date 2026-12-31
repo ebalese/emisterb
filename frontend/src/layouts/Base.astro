@@ -1,0 +1,56 @@
+---
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/500.css';
+import '@fontsource/instrument-sans/700.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import t from '../i18n/en.json';
+
+const { title, description } = Astro.props;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <meta name="theme-color" content="#0b1220" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#content">{t.skip}</a>
+    <header>
+      <a class="logo" href="/">{t.siteName}</a>
+      <nav aria-label="Main">
+        {Object.entries(t.menu).map(([key, label]) => {
+          const href = key === 'home' ? '/' : `/${key}/`;
+          return <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>;
+        })}
+      </nav>
+    </header>
+    <main id="content"><slot /></main>
+    <footer>{t.siteName} — {t.tagline}</footer>
+  </body>
+</html>
+
+<style is:global>
+  :root { --bg: #0b1220; --surface: #141e33; --text: #e8eefc; --muted: #a9b4cc; --accent: #38e1c6; --line: #2a3756; color-scheme: dark; }
+  body { margin: 0; font: 1.125rem/1.6 'Instrument Sans', system-ui, sans-serif; color: var(--text); background: radial-gradient(ellipse 35rem 55rem at 62% 0, #16324a, transparent) no-repeat var(--bg); }
+  header, main, footer { max-width: 72rem; margin: 0 auto; padding: 1.25rem clamp(1.25rem, 4vw, 3.5rem); }
+  main > :not(section) { max-width: 40rem; }
+  h1, h2, header { line-height: 1.25; }
+  h1 { font-size: 2.25rem; }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  header a { text-decoration: none; }
+  .logo { font-weight: 700; font-size: 1.5rem; }
+  .skip { position: absolute; left: -999rem; }
+  .skip:focus { left: 1rem; top: 1rem; padding: 0.5rem 1rem; background: var(--surface); }
+  footer { margin-top: 3rem; font-size: 1.125rem; border-top: 1px solid var(--surface); }
+  nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 0.75rem; }
+  nav a { padding: 0.5rem 0; }
+  nav a[aria-current] { text-decoration: underline; }
+  pre { white-space: pre-wrap; padding: 1rem; border: 1px solid var(--accent); border-radius: 0.5rem; background: var(--surface) !important; }
+</style>

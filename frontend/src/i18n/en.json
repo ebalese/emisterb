@@ -1,0 +1,36 @@
+{
+  "siteName": "MisterB",
+  "tagline": "AI For Everyone.",
+  "supportingTagline": "Learn. Create. Explore. Achieve.",
+  "intro": "Making artificial intelligence accessible, understandable and useful to everyone.",
+  "start": "Start your first lesson",
+  "startNote": "About 5 minutes. No sign-up and no technical knowledge needed.",
+  "lessons": "Lessons",
+  "why": "Made for beginners",
+  "points": [
+    {
+      "title": "Plain words",
+      "text": "No jargon. If a term is needed, we explain it."
+    },
+    {
+      "title": "Everyday tasks",
+      "text": "Each lesson teaches one thing you can use the same day."
+    },
+    {
+      "title": "Honest about limits",
+      "text": "AI can be wrong. We show you what to check and what to keep private."
+    }
+  ],
+  "skip": "Skip to content",
+  "menu": {
+    "home": "Lessons",
+    "about": "About",
+    "background": "Background",
+    "services": "Services",
+    "members": "Members"
+  },
+  "headlineLead": "AI For",
+  "headlineAccent": "Everyone.",
+  "about": "About MisterB",
+  "statement": "Intelligence made operational."
+}

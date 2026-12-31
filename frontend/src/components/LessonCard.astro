@@ -1,0 +1,12 @@
+---
+const { href, title, summary } = Astro.props;
+---
+<li class="card">
+  <h3><a href={href}>{title}</a></h3>
+  <p>{summary}</p>
+</li>
+
+<style>
+  .card { padding: 1rem 1.25rem; background: var(--surface); border-radius: 0.75rem; }
+  h3, p { margin: 0; }
+</style>

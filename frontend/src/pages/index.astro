@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import LessonCard from '../components/LessonCard.astro';
+import t from '../i18n/en.json';
+
+const lessons = await getCollection('lessons', ({ id }) => id.startsWith('en/'));
+const lessonHref = (id: string) => `/lessons/${id.slice(3)}/`;
+---
+<Base title={`${t.siteName} — ${t.tagline}`} description={t.intro}>
+  <Hero
+    eyebrow={t.supportingTagline}
+    lead={t.headlineLead}
+    accent={t.headlineAccent}
+    statement={t.statement}
+    intro={t.intro}
+    primary={lessons[0] && { href: lessonHref(lessons[0].id), label: t.start }}
+    secondary={{ href: '/about/', label: t.about }}
+    note={t.startNote}
+  />
+
+  <section aria-labelledby="lessons">
+    <h2 id="lessons">{t.lessons}</h2>
+    <ul>
+      {lessons.map((lesson) => (
+        <LessonCard href={lessonHref(lesson.id)} title={lesson.data.title} summary={lesson.data.summary} />
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="why">
+    <h2 id="why">{t.why}</h2>
+    {t.points.map((point) => (
+      <Fragment>
+        <h3>{point.title}</h3>
+        <p>{point.text}</p>
+      </Fragment>
+    ))}
+  </section>
+</Base>
+
+<style>
+  :global(main > section + section) { margin-top: 5rem; }
+  section[aria-labelledby] { max-width: 40rem; }
+  ul { list-style: none; padding: 0; display: grid; gap: 1rem; }
+  h3 { margin-bottom: 0; }
+  h3 + p { margin-top: 0.25rem; }
+</style>

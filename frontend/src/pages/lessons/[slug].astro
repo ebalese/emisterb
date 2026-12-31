@@ -1,0 +1,17 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import t from '../../i18n/en.json';
+
+export async function getStaticPaths() {
+  const lessons = await getCollection('lessons', ({ id }) => id.startsWith('en/'));
+  return lessons.map((lesson) => ({ params: { slug: lesson.id.slice(3) }, props: { lesson } }));
+}
+
+const { lesson } = Astro.props;
+const { Content } = await render(lesson);
+---
+<Base title={`${lesson.data.title} - ${t.siteName}`} description={lesson.data.summary}>
+  <h1>{lesson.data.title}</h1>
+  <Content />
+</Base>
