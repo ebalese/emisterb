@@ -25,7 +25,7 @@ The code and `docs/` show what exists. When a plan and the code differ, say so; 
 | Structure | `pages/`, `layouts/`, `components/`, `content/<collection>/<language>/`, `i18n/` |
 | Content | `lessons` and `pages` collections with typed schemas (`src/content.config.ts`) |
 | Languages | English only; no language switcher or language routes yet; second language not chosen |
-| Design | tokens in `layouts/Base.astro`; fonts self-hosted through Fontsource; artwork is SVG made at build time |
+| Design | tokens in `layouts/Base.astro`; fonts self-hosted through Fontsource; artwork is an image rendered locally with Blender |
 | Checks | `npm run build`; results in `docs/qa/report.md`; no automated tests |
 | Open risk | `npm audit` reports vulnerabilities in Astro 5, rated up to critical; fixing them is a major upgrade |
 

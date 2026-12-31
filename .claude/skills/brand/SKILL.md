@@ -66,7 +66,8 @@ follows a reference the owner chose: take its style, not its artwork or name.
 - Text and headings: Instrument Sans. Headline accent: Instrument Serif italic. Buttons: IBM Plex Mono.
 - Home headline: "AI For Everyone." Under it: "Intelligence made operational." in spaced mono capitals after a short
   accent line (owner's request; it is close to the reference company's headline, so check it before launch).
-- Artwork: woven orbits around a bright core (`frontend/src/components/HeroOrb.astro`).
+- Artwork: a sphere of teal metal rings and glass around a glowing core, rendered to look photographed (see
+  "Imagery" in the `frontend` skill).
 - The tokens are defined in `frontend/src/layouts/Base.astro`: change both together.
 
 ## Rules
